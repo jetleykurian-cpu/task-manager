@@ -12,7 +12,8 @@ class TaskManager:
             {
                 "title": t.title,
                 "priority": t.priority,
-                "completed": t.completed
+                "completed": t.completed,
+                "due_date": t.due_date
 
             }
             for t in self.__tasks
@@ -26,13 +27,13 @@ class TaskManager:
         with open("tasks.json", "r") as f:
             data = json.load(f)
         for item in data:
-            task = Task(item["title"], item["priority"])
+            task = Task(item["title"], item["priority"], item.get("due_date"))
             task.completed = item["completed"]
             self.__tasks.append(task)
 
     
-    def add_task(self,title,priority="medium"):
-        task = Task(title,priority)
+    def add_task(self,title,priority="medium", due_date=None):
+        task = Task(title,priority, due_date)
         self.__tasks.append(task)
         print(f"Task added: {title}")
         self.__save()

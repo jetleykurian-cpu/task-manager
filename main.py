@@ -16,10 +16,14 @@ def main():
         if choice == "1":
             title = input("Task title: ").strip()
             priority = input("Priority (high/medium/low): ").strip().lower()
+            due_date = input("Due date (or press Enter to skip): ").strip()
+            if due_date == "":
+                due_date = None
+
             if priority not in ["high", "medium", "low"]:
                 print("Invalid priority.  Defaulting it to medium. ")
                 priority = "medium"
-            manager.add_task(title, priority)
+            manager.add_task(title, priority, due_date)
         elif choice == "2":
             manager.view_tasks()
         elif choice == "3":
